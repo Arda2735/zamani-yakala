@@ -14,523 +14,398 @@
     }
 
     body {
-      background: radial-gradient(circle at top, #1e1b4b, #09090b);
+      background: radial-gradient(circle at top, #1e1b4b 0%, #0f172a 55%, #020617 100%);
       color: #f8fafc;
       font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
-      height: 100vh;
-      height: 100dvh;
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      justify-content: space-between;
-      padding: 20px 16px 24px;
-      overflow: hidden;
-      touch-action: manipulation;
-    }
-
-    .hud {
-      width: 100%;
-      max-width: 400px;
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      gap: 8px;
-    }
-
-    .stat-box {
-      background: rgba(255, 255, 255, 0.06);
-      border: 1px solid rgba(255, 255, 255, 0.1);
-      padding: 8px 14px;
-      border-radius: 14px;
-      text-align: center;
-      min-width: 84px;
-    }
-
-    .stat-label {
-      font-size: 10px;
-      text-transform: uppercase;
-      letter-spacing: 1px;
-      color: #94a3b8;
-    }
-
-    .stat-value {
-      font-size: 22px;
-      font-weight: 800;
-      margin-top: 2px;
-      color: #f8fafc;
-    }
-
-    .top-center {
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      gap: 6px;
-    }
-
-    .lives {
-      font-size: 20px;
-      letter-spacing: 3px;
-    }
-
-    .sound-btn {
-      background: rgba(255, 255, 255, 0.08);
-      border: 1px solid rgba(255, 255, 255, 0.14);
-      color: #e2e8f0;
-      font-size: 11px;
-      font-weight: 700;
-      padding: 4px 10px;
-      border-radius: 999px;
-      cursor: pointer;
-    }
-
-    .game-area {
-      position: relative;
+      min-height: 100vh;
       display: flex;
       align-items: center;
       justify-content: center;
-      width: 300px;
-      height: 300px;
-      transition: transform 0.08s ease;
+      padding: 16px;
+      overflow: hidden;
     }
 
-    .game-area.shake {
-      animation: shake 0.28s ease;
-    }
-
-    @keyframes shake {
-      0%, 100% { transform: translateX(0); }
-      25% { transform: translateX(-8px); }
-      50% { transform: translateX(8px); }
-      75% { transform: translateX(-5px); }
-    }
-
-    canvas {
-      width: 300px;
-      height: 300px;
-    }
-
-    .center-info {
-      position: absolute;
-      text-align: center;
-      pointer-events: none;
-    }
-
-    .score-big {
-      font-size: 56px;
-      font-weight: 900;
-      line-height: 1;
-      text-shadow: 0 4px 20px rgba(99, 102, 241, 0.45);
-    }
-
-    .feedback {
-      font-size: 16px;
-      font-weight: 700;
-      margin-top: 8px;
-      min-height: 22px;
-      color: #38bdf8;
-      letter-spacing: 0.5px;
-    }
-
-    .feedback.perfect {
-      color: #facc15;
-    }
-
-    .feedback.miss {
-      color: #f43f5e;
-    }
-
-    .controls {
+    .card {
       width: 100%;
       max-width: 400px;
+      background: rgba(15, 23, 42, 0.78);
+      border: 1px solid rgba(148, 163, 184, 0.22);
+      border-radius: 26px;
+      padding: 22px 20px;
+      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.55);
+      backdrop-filter: blur(14px);
       text-align: center;
-      display: flex;
-      flex-direction: column;
-      gap: 10px;
     }
 
-    .hint {
-      font-size: 14px;
+    .top-bar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 14px;
+      font-size: 0.9rem;
+      color: #cbd5e1;
+    }
+
+    .lives {
+      font-size: 1.25rem;
+      letter-spacing: 3px;
+    }
+
+    .score-pill {
+      background: rgba(56, 189, 248, 0.14);
+      border: 1px solid rgba(56, 189, 248, 0.35);
+      color: #7dd3fc;
+      padding: 6px 12px;
+      border-radius: 999px;
+      font-weight: 700;
+    }
+
+    h1 {
+      font-size: 1.75rem;
+      font-weight: 800;
+      letter-spacing: -0.02em;
+      background: linear-gradient(135deg, #ffffff 20%, #38bdf8 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      margin-bottom: 6px;
+    }
+
+    .subtitle {
+      font-size: 0.92rem;
       color: #94a3b8;
-      margin-bottom: 2px;
+      margin-bottom: 16px;
+    }
+
+    .best-box {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      background: rgba(250, 204, 21, 0.12);
+      border: 1px solid rgba(250, 204, 21, 0.32);
+      color: #fde047;
+      padding: 6px 14px;
+      border-radius: 999px;
+      font-size: 0.85rem;
+      font-weight: 700;
+      margin-bottom: 16px;
+    }
+
+    .difficulty {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 8px;
+      margin-bottom: 18px;
+    }
+
+    .diff-btn {
+      background: rgba(30, 41, 59, 0.85);
+      border: 1px solid rgba(148, 163, 184, 0.25);
+      color: #cbd5e1;
+      padding: 10px 6px;
+      border-radius: 14px;
+      font-size: 0.88rem;
+      font-weight: 700;
+      cursor: pointer;
+      transition: all 0.18s ease;
+    }
+
+    .diff-btn.active {
+      background: linear-gradient(135deg, #6366f1 0%, #3b82f6 100%);
+      border-color: transparent;
+      color: #ffffff;
+      box-shadow: 0 8px 20px rgba(59, 130, 246, 0.35);
+      transform: translateY(-1px);
+    }
+
+    .track-wrap {
+      position: relative;
+      height: 54px;
+      background: rgba(2, 6, 23, 0.75);
+      border: 1px solid rgba(148, 163, 184, 0.25);
+      border-radius: 18px;
+      overflow: hidden;
+      margin: 18px 0 20px;
+    }
+
+    .target-zone {
+      position: absolute;
+      top: 0;
+      bottom: 0;
+      background: linear-gradient(180deg, rgba(34, 197, 94, 0.38), rgba(16, 185, 129, 0.22));
+      border-left: 2px solid #4ade80;
+      border-right: 2px solid #4ade80;
+      transition: width 0.2s ease, left 0.2s ease;
+    }
+
+    .cursor-bar {
+      position: absolute;
+      top: 4px;
+      bottom: 4px;
+      width: 10px;
+      border-radius: 6px;
+      background: linear-gradient(180deg, #f8fafc 0%, #38bdf8 100%);
+      box-shadow: 0 0 14px #38bdf8;
+      left: 0;
     }
 
     .btn {
       width: 100%;
-      padding: 15px;
-      font-size: 18px;
-      font-weight: 800;
       border: none;
       border-radius: 16px;
-      background: linear-gradient(135deg, #6366f1, #ec4899);
-      color: white;
+      padding: 15px 18px;
+      font-size: 1.05rem;
+      font-weight: 800;
       cursor: pointer;
-      box-shadow: 0 10px 25px rgba(99, 102, 241, 0.35);
+      transition: transform 0.1s ease, opacity 0.2s ease;
+      margin-top: 10px;
     }
 
     .btn:active {
       transform: scale(0.97);
     }
 
-    .btn-wa {
-      width: 100%;
-      padding: 13px;
-      font-size: 15px;
-      font-weight: 800;
-      border: 1px solid rgba(34, 197, 94, 0.45);
-      border-radius: 14px;
-      background: linear-gradient(135deg, #16a34a, #22c55e);
+    .btn-primary {
+      background: linear-gradient(135deg, #22c55e 0%, #10b981 100%);
+      color: #052e16;
+      box-shadow: 0 12px 28px rgba(16, 185, 129, 0.32);
+    }
+
+    .btn-action {
+      background: linear-gradient(135deg, #38bdf8 0%, #6366f1 100%);
       color: #ffffff;
-      cursor: pointer;
+      box-shadow: 0 12px 28px rgba(99, 102, 241, 0.35);
+      font-size: 1.15rem;
+      padding: 18px;
+    }
+
+    .btn-whatsapp {
+      background: linear-gradient(135deg, #25d366 0%, #128c7e 100%);
+      color: #ffffff;
+      box-shadow: 0 10px 24px rgba(37, 211, 102, 0.28);
+    }
+
+    .status {
+      min-height: 24px;
+      margin-top: 12px;
+      font-size: 0.95rem;
+      font-weight: 700;
+    }
+
+    .good { color: #4ade80; }
+    .bad { color: #fb7185; }
+    .info { color: #cbd5e1; }
+
+    .hidden {
       display: none;
-      box-shadow: 0 8px 20px rgba(34, 197, 94, 0.28);
     }
 
-    .btn-wa.show {
-      display: block;
-    }
-
-    .btn-wa:active {
-      transform: scale(0.97);
+    .sound-toggle {
+      background: transparent;
+      border: none;
+      color: #94a3b8;
+      font-size: 1.1rem;
+      cursor: pointer;
+      padding: 4px;
     }
   </style>
 </head>
 <body>
-  <div class="hud">
-    <div class="stat-box">
-      <div class="stat-label">Rekor</div>
-      <div class="stat-value" id="bestScore">0</div>
-    </div>
-
-    <div class="top-center">
+  <div class="card">
+    <div class="top-bar">
       <div class="lives" id="livesDisplay">❤️❤️❤️</div>
-      <button class="sound-btn" id="soundToggle" type="button">🔊 Ses Açık</button>
+      <div class="score-pill">Skor: <span id="scoreDisplay">0</span></div>
+      <button class="sound-toggle" id="soundBtn" title="Sesi Aç/Kapat">🔊</button>
     </div>
 
-    <div class="stat-box">
-      <div class="stat-label">Combo</div>
-      <div class="stat-value" id="comboVal">x1</div>
-    </div>
-  </div>
+    <h1>Zamanı Yakala</h1>
+    <p class="subtitle">Çubuk yeşil alandayken dokun, rekoru kır!</p>
 
-  <div class="game-area" id="tapZone">
-    <canvas id="gameCanvas" width="300" height="300"></canvas>
-    <div class="center-info">
-      <div class="score-big" id="scoreVal">0</div>
-      <div class="feedback" id="feedbackText">Hazır mısın?</div>
-    </div>
-  </div>
+    <div class="best-box">🏆 En Yüksek Skor: <span id="bestDisplay">0</span></div>
 
-  <div class="controls">
-    <div class="hint" id="hintText">İbre renkli alandan geçerken ekrana dokun!</div>
-    <button class="btn-wa" id="waBtn" type="button">📲 Rekorunu WhatsApp'ta Paylaş</button>
-    <button class="btn" id="actionBtn" type="button">OYNA</button>
+    <div class="difficulty" id="diffGroup">
+      <button class="diff-btn" data-level="easy">Kolay</button>
+      <button class="diff-btn active" data-level="medium">Orta</button>
+      <button class="diff-btn" data-level="hard">Zor</button>
+    </div>
+
+    <div class="track-wrap" id="track">
+      <div class="target-zone" id="target"></div>
+      <div class="cursor-bar" id="cursor"></div>
+    </div>
+
+    <button class="btn btn-primary" id="startBtn">Oyuna Başla</button>
+    <button class="btn btn-action hidden" id="hitBtn">ŞİMDİ DOKUN!</button>
+    <button class="btn btn-whatsapp hidden" id="shareBtn">WhatsApp'ta Paylaş</button>
+
+    <div class="status info" id="statusMsg">Hazırsan seviyeni seç ve başla.</div>
   </div>
 
   <script>
-    (function () {
-      const canvas = document.getElementById("gameCanvas");
-      const ctx = canvas.getContext("2d");
+    const levels = {
+      easy: { name: "Kolay", speed: 1.05, width: 26 },
+      medium: { name: "Orta", speed: 1.55, width: 19 },
+      hard: { name: "Zor", speed: 2.15, width: 13 }
+    };
 
-      const scoreEl = document.getElementById("scoreVal");
-      const bestEl = document.getElementById("bestScore");
-      const comboEl = document.getElementById("comboVal");
-      const livesEl = document.getElementById("livesDisplay");
-      const feedbackEl = document.getElementById("feedbackText");
-      const hintEl = document.getElementById("hintText");
-      const actionBtn = document.getElementById("actionBtn");
-      const waBtn = document.getElementById("waBtn");
-      const soundToggle = document.getElementById("soundToggle");
-      const tapZone = document.getElementById("tapZone");
+    let currentLevel = "medium";
+    let score = 0;
+    let lives = 3;
+    let bestScore = Number(localStorage.getItem("zamani_yakala_best") || 0);
+    let playing = false;
+    let soundOn = true;
 
-      const centerX = canvas.width / 2;
-      const centerY = canvas.height / 2;
-      const radius = 112;
+    let pos = 0;
+    let dir = 1;
+    let targetLeft = 40;
+    let targetWidth = 19;
+    let animId = null;
 
-      let state = "idle";
-      let score = 0;
-      let combo = 0;
-      let lives = 3;
-      let bestScore = 0;
-      let soundOn = true;
+    const livesDisplay = document.getElementById("livesDisplay");
+    const scoreDisplay = document.getElementById("scoreDisplay");
+    const bestDisplay = document.getElementById("bestDisplay");
+    const statusMsg = document.getElementById("statusMsg");
+    const startBtn = document.getElementById("startBtn");
+    const hitBtn = document.getElementById("hitBtn");
+    const shareBtn = document.getElementById("shareBtn");
+    const cursorEl = document.getElementById("cursor");
+    const targetEl = document.getElementById("target");
+    const soundBtn = document.getElementById("soundBtn");
+    const diffBtns = document.querySelectorAll(".diff-btn");
 
-      try {
-        bestScore = Number(localStorage.getItem("zamani_yakala_best") || 0);
-      } catch (e) {
-        bestScore = 0;
+    bestDisplay.textContent = bestScore;
+
+    // Web Audio API Ses Efektleri
+    const audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+    function playTone(freq, duration, type = "sine") {
+      if (!soundOn) return;
+      if (audioCtx.state === "suspended") audioCtx.resume();
+      const osc = audioCtx.createOscillator();
+      const gain = audioCtx.createGain();
+      osc.type = type;
+      osc.frequency.value = freq;
+      gain.gain.setValueAtTime(0.15, audioCtx.currentTime);
+      gain.gain.exponentialRampToValueAtTime(0.001, audioCtx.currentTime + duration);
+      osc.connect(gain);
+      gain.connect(audioCtx.destination);
+      osc.start();
+      osc.stop(audioCtx.currentTime + duration);
+    }
+
+    soundBtn.addEventListener("click", () => {
+      soundOn = !soundOn;
+      soundBtn.textContent = soundOn ? "🔊" : "🔇";
+    });
+
+    diffBtns.forEach(btn => {
+      btn.addEventListener("click", () => {
+        if (playing) return;
+        diffBtns.forEach(b => b.classList.remove("active"));
+        btn.classList.add("active");
+        currentLevel = btn.dataset.level;
+        placeTarget();
+        statusMsg.className = "status info";
+        statusMsg.textContent = `${levels[currentLevel].name} seviye seçildi.`;
+      });
+    });
+
+    function updateLives() {
+      livesDisplay.textContent = "❤️".repeat(lives) + "🖤".repeat(3 - lives);
+    }
+
+    function placeTarget() {
+      const cfg = levels[currentLevel];
+      targetWidth = Math.max(8, cfg.width - Math.min(score * 0.35, 5));
+      targetLeft = 10 + Math.random() * (80 - targetWidth);
+      targetEl.style.left = targetLeft + "%";
+      targetEl.style.width = targetWidth + "%";
+    }
+
+    function loop() {
+      if (!playing) return;
+      const cfg = levels[currentLevel];
+      const dynamicSpeed = cfg.speed + Math.min(score * 0.06, 1.4);
+      pos += dir * dynamicSpeed;
+      if (pos >= 97) {
+        pos = 97;
+        dir = -1;
+      } else if (pos <= 0) {
+        pos = 0;
+        dir = 1;
       }
-      bestEl.textContent = bestScore;
+      cursorEl.style.left = pos + "%";
+      animId = requestAnimationFrame(loop);
+    }
 
-      let needleAngle = -Math.PI / 2;
-      let direction = 1;
-      let speed = 2.0;
+    function startGame() {
+      score = 0;
+      lives = 3;
+      pos = 0;
+      dir = 1;
+      playing = true;
+      scoreDisplay.textContent = score;
+      updateLives();
+      placeTarget();
 
-      let targetStart = 0;
-      let targetSize = 0.9;
+      startBtn.classList.add("hidden");
+      shareBtn.classList.add("hidden");
+      hitBtn.classList.remove("hidden");
+      statusMsg.className = "status info";
+      statusMsg.textContent = "Yeşil alanda yakala!";
+      playTone(440, 0.12, "triangle");
+      cancelAnimationFrame(animId);
+      animId = requestAnimationFrame(loop);
+    }
 
-      let lastTime = 0;
-      let feedbackTimer = null;
+    function handleHit() {
+      if (!playing) return;
+      const hitStart = targetLeft - 1.5;
+      const hitEnd = targetLeft + targetWidth + 1.5;
 
-      // Ses Motoru (Sıfır dosya boyutlu Web Audio API)
-      let audioCtx = null;
-      function initAudio() {
-        try {
-          if (!audioCtx) {
-            const AudioContext = window.AudioContext || window.webkitAudioContext;
-            if (AudioContext) audioCtx = new AudioContext();
-          }
-          if (audioCtx && audioCtx.state === "suspended") {
-            audioCtx.resume();
-          }
-        } catch (e) {}
-      }
-
-      function playTone(freq, duration, type, endFreq) {
-        if (!soundOn || !audioCtx) return;
-        try {
-          const osc = audioCtx.createOscillator();
-          const gain = audioCtx.createGain();
-          osc.type = type || "sine";
-          osc.frequency.setValueAtTime(freq, audioCtx.currentTime);
-          if (endFreq) {
-            osc.frequency.exponentialRampToValueAtTime(endFreq, audioCtx.currentTime + duration);
-          }
-          gain.gain.setValueAtTime(0.14, audioCtx.currentTime);
-          gain.gain.exponentialRampToValueAtTime(0.001, audioCtx.currentTime + duration);
-          osc.connect(gain);
-          gain.connect(audioCtx.destination);
-          osc.start();
-          osc.stop(audioCtx.currentTime + duration);
-        } catch (e) {}
-      }
-
-      function vibrate(pattern) {
-        try {
-          if (navigator.vibrate) navigator.vibrate(pattern);
-        } catch (e) {}
-      }
-
-      function updateLivesUI() {
-        let hearts = "";
-        for (let i = 0; i < 3; i++) {
-          hearts += i < lives ? "❤️" : "🖤";
-        }
-        livesEl.textContent = hearts;
-      }
-
-      function triggerShake() {
-        tapZone.classList.remove("shake");
-        void tapZone.offsetWidth;
-        tapZone.classList.add("shake");
-      }
-
-      function normalizeAngle(a) {
-        const twoPi = Math.PI * 2;
-        return ((a % twoPi) + twoPi) % twoPi;
-      }
-
-      function setRandomTarget() {
-        const minGap = 1.1;
-        const offset = minGap + Math.random() * (Math.PI * 1.4 - minGap);
-        targetStart = normalizeAngle(needleAngle + offset * direction);
-        targetSize = Math.max(0.42, 0.92 - score * 0.015);
-      }
-
-      function showFeedback(text, type) {
-        feedbackEl.textContent = text;
-        feedbackEl.className = "feedback " + (type || "");
-        if (feedbackTimer) clearTimeout(feedbackTimer);
-        feedbackTimer = setTimeout(function () {
-          if (state === "playing") feedbackEl.textContent = "";
-        }, 650);
-      }
-
-      function startGame() {
-        initAudio();
-        state = "playing";
-        score = 0;
-        combo = 0;
-        lives = 3;
-        speed = 2.1;
-        direction = 1;
-        needleAngle = -Math.PI / 2;
-
-        scoreEl.textContent = score;
-        comboEl.textContent = "x1";
-        updateLivesUI();
-        waBtn.classList.remove("show");
-        hintEl.textContent = "Ekranda herhangi bir yere dokun!";
-        actionBtn.textContent = "DOKUN!";
-        setRandomTarget();
-        showFeedback("Başla!", "");
-        playTone(440, 0.12, "triangle", 660);
-        lastTime = Date.now();
-      }
-
-      function gameOver() {
-        state = "gameover";
-        playTone(220, 0.35, "sawtooth", 90);
-        vibrate([80, 50, 120]);
-
+      if (pos >= hitStart && pos <= hitEnd) {
+        score++;
+        scoreDisplay.textContent = score;
         if (score > bestScore) {
           bestScore = score;
-          try {
-            localStorage.setItem("zamani_yakala_best", bestScore);
-          } catch (e) {}
-          bestEl.textContent = bestScore;
-          showFeedback("YENİ REKOR!", "perfect");
+          bestDisplay.textContent = bestScore;
+          localStorage.setItem("zamani_yakala_best", bestScore);
+        }
+        playTone(660 + Math.min(score * 20, 300), 0.12, "sine");
+        statusMsg.className = "status good";
+        statusMsg.textContent = `Harika! +1 (${score})`;
+        placeTarget();
+      } else {
+        lives--;
+        updateLives();
+        playTone(180, 0.22, "sawtooth");
+        if (lives <= 0) {
+          endGame();
         } else {
-          showFeedback("Oyun Bitti!", "miss");
-        }
-
-        hintEl.textContent = "Skorun: " + score + "  •  Rekorun: " + bestScore;
-        actionBtn.textContent = "TEKRAR OYNA";
-        waBtn.classList.add("show");
-      }
-
-      function handleTap(e) {
-        if (e && e.cancelable) e.preventDefault();
-        initAudio();
-
-        if (state !== "playing") {
-          startGame();
-          return;
-        }
-
-        const n = normalizeAngle(needleAngle);
-        const tStart = normalizeAngle(targetStart);
-        const tEnd = normalizeAngle(tStart + targetSize);
-
-        let inside = false;
-        const tCenter = normalizeAngle(tStart + targetSize / 2);
-
-        if (tStart < tEnd) {
-          inside = n >= tStart && n <= tEnd;
-        } else {
-          inside = n >= tStart || n <= tEnd;
-        }
-
-        if (inside) {
-          let diff = Math.abs(n - tCenter);
-          if (diff > Math.PI) diff = Math.PI * 2 - diff;
-
-          const isPerfect = diff < targetSize * 0.22;
-          combo += 1;
-          score += isPerfect ? 2 : 1;
-
-          scoreEl.textContent = score;
-          comboEl.textContent = "x" + Math.min(combo, 9);
-
-          if (isPerfect) {
-            showFeedback("MÜKEMMEL! +2", "perfect");
-            playTone(660, 0.14, "sine", 990);
-            vibrate(35);
-          } else {
-            showFeedback("Harika!", "");
-            playTone(480, 0.09, "sine", 620);
-            vibrate(15);
-          }
-
-          direction *= -1;
-          speed = Math.min(5.2, 2.1 + score * 0.09);
-          setRandomTarget();
-        } else {
-          lives -= 1;
-          combo = 0;
-          comboEl.textContent = "x1";
-          updateLivesUI();
-          triggerShake();
-
-          if (lives <= 0) {
-            gameOver();
-          } else {
-            showFeedback("Kaçırdın! -1 ❤️", "miss");
-            playTone(190, 0.18, "square", 120);
-            vibrate(70);
-            direction *= -1;
-            setRandomTarget();
-          }
+          statusMsg.className = "status bad";
+          statusMsg.textContent = `Kaçırdın! ${lives} can kaldı.`;
         }
       }
+    }
 
-      soundToggle.addEventListener("click", function (e) {
-        e.stopPropagation();
-        soundOn = !soundOn;
-        soundToggle.textContent = soundOn ? "🔊 Ses Açık" : "🔇 Sessiz";
-      });
+    function endGame() {
+      playing = false;
+      cancelAnimationFrame(animId);
+      hitBtn.classList.add("hidden");
+      startBtn.textContent = "Tekrar Oyna";
+      startBtn.classList.remove("hidden");
+      shareBtn.classList.remove("hidden");
+      statusMsg.className = "status bad";
+      statusMsg.textContent = `Oyun bitti! Skor: ${score} | Rekor: ${bestScore}`;
+    }
 
-      waBtn.addEventListener("click", function (e) {
-        e.stopPropagation();
-        const text =
-          "Zamanı Yakala'da " +
-          score +
-          " puan yaptım! (Rekorum: " +
-          bestScore +
-          ") 🔥 Beni geçebilir misin? " +
-          window.location.href;
-        const url = "https://wa.me/?text=" + encodeURIComponent(text);
-        window.open(url, "_blank");
-      });
+    startBtn.addEventListener("click", startGame);
+    hitBtn.addEventListener("click", handleHit);
+    shareBtn.addEventListener("click", () => {
+      const text = `Zamanı Yakala (${levels[currentLevel].name}) oyununda ${score} puan yaptım! Rekorum: ${bestScore}. Sen geçebilir misin? https://arda2735.github.io/zamani-yakala/`;
+      window.open("https://wa.me/?text=" + encodeURIComponent(text), "_blank");
+    });
 
-      function draw() {
-        ctx.clearRect(0, 0, canvas.width, canvas.height);
-
-        ctx.beginPath();
-        ctx.arc(centerX, centerY, radius, 0, Math.PI * 2);
-        ctx.strokeStyle = "rgba(255, 255, 255, 0.12)";
-        ctx.lineWidth = 22;
-        ctx.stroke();
-
-        ctx.beginPath();
-        ctx.arc(centerX, centerY, radius, targetStart, targetStart + targetSize);
-        ctx.strokeStyle = state === "gameover" ? "#f43f5e" : "#38bdf8";
-        ctx.lineWidth = 22;
-        ctx.lineCap = "round";
-        ctx.stroke();
-
-        const centerAngle = targetStart + targetSize / 2;
-        const perfectSpan = targetSize * 0.22;
-        ctx.beginPath();
-        ctx.arc(centerX, centerY, radius, centerAngle - perfectSpan, centerAngle + perfectSpan);
-        ctx.strokeStyle = "#facc15";
-        ctx.lineWidth = 22;
-        ctx.lineCap = "butt";
-        ctx.stroke();
-
-        const px = centerX + Math.cos(needleAngle) * radius;
-        const py = centerY + Math.sin(needleAngle) * radius;
-
-        ctx.beginPath();
-        ctx.arc(px, py, 14, 0, Math.PI * 2);
-        ctx.fillStyle = "#ffffff";
-        ctx.shadowColor = "#6366f1";
-        ctx.shadowBlur = 14;
-        ctx.fill();
-        ctx.shadowBlur = 0;
-      }
-
-      function loop() {
-        const now = Date.now();
-        const dt = Math.min(0.05, (now - lastTime) / 1000);
-        lastTime = now;
-
-        if (state === "playing") {
-          needleAngle = normalizeAngle(needleAngle + direction * speed * dt);
-        }
-
-        draw();
-        requestAnimationFrame(loop);
-      }
-
-      actionBtn.addEventListener("touchstart", handleTap, { passive: false });
-      actionBtn.addEventListener("click", handleTap);
-      tapZone.addEventListener("touchstart", handleTap, { passive: false });
-      tapZone.addEventListener("click", handleTap);
-
-      updateLivesUI();
-      setRandomTarget();
-      lastTime = Date.now();
-      loop();
-    })();
+    // İlk açılışta hedefi konumlandır
+    placeTarget();
   </script>
 </body>
 </html>
